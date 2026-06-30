@@ -84,6 +84,7 @@ void ThuatToanPrim(string dinhbatdau) {
     }
     cout << "=> Tong chieu dai cay khung (Prim): " << tong_trong_so << "\n\n";
 }
+
 struct CanhKruskal {
     string u, v;
     int ts;
@@ -127,6 +128,7 @@ void ThuatToanKruskal() {
     
     int tong_trong_so = 0;
     int so_canh_da_chon = 0;
+
     cout << "--- KET QUA THUAT TOAN KRUSKAL ---\n";
     for (int i = 0; i < tong_so_canh; i++) {
         int u_idx = tim_hoac_tao_dinh(dsCanh[i].u);
@@ -145,4 +147,27 @@ void ThuatToanKruskal() {
         if (so_canh_da_chon == so_dinh - 1) break; 
     }
     cout << "=> Tong chieu dai cay khung (Kruskal): " << tong_trong_so << "\n\n";
+}
+
+int main() {
+    noidinh("HN", "HD", 1);
+    noidinh("HN", "PL", 4);
+    noidinh("HN", "HB", 5);
+    noidinh("HN", "ST", 6);
+    noidinh("HN", "TN", 7);
+    noidinh("HN", "BN", 8);
+
+    noidinh("HD", "HY", 2);
+    noidinh("PL", "HY", 3);
+    noidinh("BN", "BG", 9);
+    noidinh("BG", "UB", 10);
+    noidinh("BN", "UB", 11);
+    noidinh("UB", "HP", 12);
+    noidinh("HP", "HD", 13);
+
+    ThuatToanPrim("HB");
+
+    ThuatToanKruskal();
+
+    return 0;
 }
