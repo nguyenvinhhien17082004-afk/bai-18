@@ -84,3 +84,65 @@ void ThuatToanPrim(string dinhbatdau) {
     }
     cout << "=> Tong chieu dai cay khung (Prim): " << tong_trong_so << "\n\n";
 }
+struct CanhKruskal {
+    string u, v;
+    int ts;
+};
+
+int cha[100];
+int Timgoc(int i) {
+    if (cha[i] == -1) return i;
+    return Timgoc(cha[i]);
+}
+
+void ThuatToanKruskal() {
+    CanhKruskal dsCanh[200];
+    int tong_so_canh = 0;
+
+    for (int i = 0; i < so_dinh; i++) {
+        hangxom* hx = dothi[i].diachidau;
+        while (hx != nullptr) {
+            int ke_idx = tim_hoac_tao_dinh(hx->tenhangxom);
+            if (i < ke_idx) {
+                dsCanh[tong_so_canh].u = dothi[i].tendinh;
+                dsCanh[tong_so_canh].v = hx->tenhangxom;
+                dsCanh[tong_so_canh].ts = hx->trongso;
+                tong_so_canh++;
+            }
+            hx = hx->tieptheo;
+        }
+    }
+
+    for (int i = 0; i < tong_so_canh - 1; i++) {
+        for (int j = i + 1; j < tong_so_canh; j++) {
+            if (dsCanh[i].ts > dsCanh[j].ts) {
+                CanhKruskal tam = dsCanh[i];
+                dsCanh[i] = dsCanh[j];
+                dsCanh[j] = tam;
+            }
+        }
+    }
+
+    for (int i = 0; i < so_dinh; i++) cha[i] = -1; 
+    
+    int tong_trong_so = 0;
+    int so_canh_da_chon = 0;
+    cout << "--- KET QUA THUAT TOAN KRUSKAL ---\n";
+    for (int i = 0; i < tong_so_canh; i++) {
+        int u_idx = tim_hoac_tao_dinh(dsCanh[i].u);
+        int v_idx = tim_hoac_tao_dinh(dsCanh[i].v);
+        
+        int goc_u = Timgoc(u_idx);
+        int goc_v = Timgoc(v_idx);
+
+        if (goc_u != goc_v) {
+            cout << "Chon: " << dsCanh[i].u << " -> " << dsCanh[i].v << " (Trong so: " << dsCanh[i].ts << ")\n";
+            tong_trong_so += dsCanh[i].ts;
+            cha[goc_u] = goc_v; 
+            so_canh_da_chon++;
+        }
+        
+        if (so_canh_da_chon == so_dinh - 1) break; 
+    }
+    cout << "=> Tong chieu dai cay khung (Kruskal): " << tong_trong_so << "\n\n";
+}
