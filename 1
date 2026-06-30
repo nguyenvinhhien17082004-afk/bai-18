@@ -1,0 +1,41 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+struct hangxom {
+    string tenhangxom;
+    int trongso;       
+    hangxom* tieptheo;
+};
+
+struct dinh {
+    string tendinh;
+    hangxom* diachidau;
+};
+
+dinh dothi[100];
+int so_dinh = 0;
+
+int tim_hoac_tao_dinh(string ten) {
+    for (int i = 0; i < so_dinh; i++) {
+        if (dothi[i].tendinh == ten) {
+            return i;
+        }
+    }
+    dothi[so_dinh].tendinh = ten;
+    dothi[so_dinh].diachidau = nullptr;
+    so_dinh++;
+    return so_dinh - 1;
+}
+
+void noidinh(string u, string v, int w) { 
+    int vi_tri_u = tim_hoac_tao_dinh(u);
+    int vi_tri_v = tim_hoac_tao_dinh(v);
+
+    hangxom* nut_v = new hangxom{v, w, dothi[vi_tri_u].diachidau};
+    dothi[vi_tri_u].diachidau = nut_v;
+
+    hangxom* nut_u = new hangxom{u, w, dothi[vi_tri_v].diachidau};
+    dothi[vi_tri_v].diachidau = nut_u;
+}
